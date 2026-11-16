@@ -1,0 +1,12 @@
+game_id,season,game_type,week,gameday,away_team,away_score,home_team,home_score,location,result,total_line,away_rest,home_rest,away_moneyline,home_moneyline,spread_line,div_game,roof,temp,wind
+2024_01_BUF_KC,2024,REG,1,2024-09-08,BUF,10,KC,30,Home,20,47.5,7,7,130,-150,3,0,outdoors,75,5
+2024_01_DEN_SEA,2024,REG,1,2024-09-08,DEN,20,SEA,17,Home,-3,42,7,7,140,-160,3,1,outdoors,65,8
+2024_02_KC_DEN,2024,REG,2,2024-09-15,KC,24,DEN,21,Home,-3,44,7,7,-140,120,-3,1,outdoors,80,3
+2024_02_SEA_BUF,2024,REG,2,2024-09-15,SEA,14,BUF,28,Home,14,45,7,7,,,7,0,outdoors,60,12
+2024_03_BUF_DEN,2024,REG,3,2024-09-22,BUF,31,DEN,10,Home,-21,43,7,7,-260,220,-6.5,0,outdoors,70,6
+2024_03_KC_SEA,2024,REG,3,2024-09-22,KC,20,SEA,20,Home,0,46,7,7,-110,-110,0,0,outdoors,62,9
+2024_19_KC_BUF,2024,WC,19,2025-01-12,KC,24,BUF,27,Home,3,48,7,7,-120,100,1.5,0,outdoors,20,15
+2024_04_KC_BUF,2024,REG,4,2024-09-29,KC,17,BUF,14,Neutral,-3,46,7,7,-130,110,-2.5,0,dome,,
+2024_05_SEA_KC,2024,REG,5,2024-10-06,SEA,,KC,,Home,,,7,7,,,,0,outdoors,,
+2005_01_DEN_KC,2005,REG,1,2005-09-11,DEN,10,KC,24,Home,14,41,7,7,,,3,1,outdoors,72,7
+2015_01_KC_OAK,2015,REG,1,2015-09-13,KC,33,OAK,13,Home,-20,43,7,7,100,-120,-2.5,1,outdoors,68,10
