@@ -1,0 +1,53 @@
+Study sample: 5135 games, 2006-2025
+
+========== Question a: moneyline calibration ==========
+           games   wins  avg_implied      rate    ci_low   ci_high   p_value  threshold  significant
+prob_bin                                                                                            
+10         108.0   20.0     0.158427  0.185185  0.116941  0.271411  0.429762   0.005556        False
+20         370.0   94.0     0.256541  0.254054  0.210469  0.301624  0.952571   0.005556        False
+30         629.0  219.0     0.352622  0.348172  0.310935  0.386841  0.834816   0.005556        False
+40         682.0  294.0     0.446278  0.431085  0.393552  0.469217  0.441187   0.005556        False
+50         811.0  430.0     0.554601  0.530210  0.495187  0.565012  0.168291   0.005556        False
+60        1032.0  636.0     0.648205  0.616279  0.585828  0.646065  0.034073   0.005556        False
+70         885.0  675.0     0.748397  0.762712  0.733271  0.790392  0.352528   0.005556        False
+80         430.0  372.0     0.843055  0.865116  0.829146  0.895959  0.232516   0.005556        False
+90          41.0   39.0     0.917292  0.951220  0.834667  0.994037  0.578885   0.005556        False
+
+========== Question b: favorite cover rates ==========
+                  games  covers      rate    ci_low   ci_high   p_value  threshold  significant
+All games          4999    2432  0.486497  0.472553  0.500457  0.058050     0.0125        False
+Home underdogs     1806     900  0.498339  0.475021  0.521662  0.906345     0.0125        False
+Divisional games   1862     892  0.479055  0.456144  0.502032  0.074325     0.0125        False
+Favorites of 7+    1526     746  0.488860  0.463494  0.514269  0.398249     0.0125        False
+Rate at which the underdog covered (all games): 0.5135, break-even at -110 odds: 0.5238
+
+========== Question c: overreaction to blowouts ==========
+                chi2  dof   p_value  min_expected  threshold  significant
+Home teams  0.704237  2.0  0.703197    383.303754      0.025        False
+Away teams  7.076139  2.0  0.029069    386.898507      0.025        False
+  prev_result      rate    ci_low   ci_high  games        side
+0    big loss  0.500566  0.467066  0.534063    883  Home teams
+1     big win  0.480867  0.445384  0.516495    784  Home teams
+2       other  0.487587  0.469617  0.505581   3021  Home teams
+3    big loss  0.527181  0.491710  0.562448    791  Away teams
+4     big win  0.471186  0.437877  0.504688    885  Away teams
+5       other  0.518248  0.500233  0.536227   3014  Away teams
+
+========== Sensitivity check without 2020 ==========
+Games without 2020: 4882
+                test question    p_full  p_reduced  sig_full  sig_reduced
+0                 10        a  0.429762   0.411696     False        False
+1                 20        a  0.952571   0.754999     False        False
+2                 30        a  0.834816   0.796752     False        False
+3                 40        a  0.441187   0.503043     False        False
+4                 50        a  0.168291   0.158071     False        False
+5                 60        a  0.034073   0.062633     False        False
+6                 70        a  0.352528   0.497800     False        False
+7                 80        a  0.232516   0.225637     False        False
+8                 90        a  0.578885   0.368423     False        False
+9          All games        b  0.058050   0.113593     False        False
+10    Home underdogs        b  0.906345   0.903484     False        False
+11  Divisional games        b  0.074325   0.127856     False        False
+12   Favorites of 7+        b  0.398249   0.460453     False        False
+13        Home teams        c  0.703197   0.776453     False        False
+14        Away teams        c  0.029069   0.016557     False         True

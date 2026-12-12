@@ -7,12 +7,22 @@ win probabilities and cover results, a team-level table with two rows per
 game, and a table of each team's offensive and defensive EPA per play in
 each game. In the schedules data, result is the home score minus the away
 score, and spread_line is the number of points the home team is favored by
-(negative when the away team is favored). Used Claude to help debug the code.
+(negative when the away team is favored).
 """
 
 import pandas as pd
 
 
+SCHEDULES_URL = ("https://github.com/nflverse/nflverse-data/releases/"
+                 "download/schedules/games.csv")
+PBP_BASE_URL = ("https://github.com/nflverse/nflverse-data/releases/"
+                "download/pbp/")
+FIRST_SEASON = 2006
+LAST_SEASON = 2025
+LIVE_SEASON = 2026
+BLOWOUT = 14
+BIG_SPREAD = 7
+BREAK_EVEN = 110 / 210
 PBP_COLUMNS = ["game_id", "season", "season_type", "week", "posteam",
                "defteam", "play_type", "epa"]
 TEAM_RENAMES = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
@@ -24,6 +34,17 @@ def load_games(path: str) -> pd.DataFrame:
     as a DataFrame with one row per game.
     """
     return pd.read_csv(path)
+
+
+def load_study_games(path: str, first_season: int,
+                     last_season: int) -> pd.DataFrame:
+    """
+    Reads the schedules CSV at the given file path or URL and returns the
+    cleaned games from first_season through last_season (see clean_games)
+    with the betting columns added (see add_betting_columns).
+    """
+    return add_betting_columns(clean_games(load_games(path), first_season,
+                                           last_season))
 
 
 def load_pbp(base_url: str, seasons: list[int]) -> pd.DataFrame:

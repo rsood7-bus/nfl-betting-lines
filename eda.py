@@ -5,29 +5,21 @@ This program runs the exploratory data analysis for my project on NFL
 betting lines. It loads the nflverse schedules and play-by-play data,
 reports their size and missing values, summarizes the variables of
 interest, checks the assumptions of the statistical tests planned for each
-research question, and saves five plots as png files. Used Claude to help
-debug the code.
+research question, and saves five plots as png files.
 """
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from data_prep import (PBP_COLUMNS, add_betting_columns, add_previous_result,
+from data_prep import (BIG_SPREAD, BLOWOUT, FIRST_SEASON, LAST_SEASON,
+                       LIVE_SEASON, PBP_BASE_URL, PBP_COLUMNS, SCHEDULES_URL,
+                       add_betting_columns, add_previous_result,
                        build_team_games, clean_games, count_old_abbreviations,
                        join_epa, load_games, load_pbp, select_plays,
                        team_game_epa)
 
 
-SCHEDULES_URL = ("https://github.com/nflverse/nflverse-data/releases/"
-                 "download/schedules/games.csv")
-PBP_BASE_URL = ("https://github.com/nflverse/nflverse-data/releases/"
-                "download/pbp/")
-FIRST_SEASON = 2006
-LAST_SEASON = 2025
-LIVE_SEASON = 2026
-BLOWOUT = 14
-BIG_SPREAD = 7
 GAME_COLUMNS = ["result", "spread_line", "home_moneyline", "away_moneyline",
                 "total_line", "div_game", "roof", "temp", "wind",
                 "home_rest", "away_rest"]

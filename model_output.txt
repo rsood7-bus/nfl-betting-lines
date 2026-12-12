@@ -1,0 +1,86 @@
+Model table: 5181 games that were not pushes, 18 features
+Missing feature values: 0
+Train 2006-2021: 3968 games, validation 2022-2024: 771, test 2025: 264, live 2026: 178
+
+========== Tuning on the validation seasons ==========
+                  model                         settings  train_accuracy  valid_accuracy
+0   Logistic regression                          C=0.001        0.523690        0.507134
+1   Logistic regression                           C=0.01        0.529234        0.494163
+2   Logistic regression                            C=0.1        0.536542        0.483787
+3   Logistic regression                            C=1.0        0.539819        0.494163
+4         Random forest                      max_depth=2        0.543599        0.514916
+5         Random forest                      max_depth=4        0.598538        0.516213
+6         Random forest                      max_depth=6        0.659022        0.504540
+7         Random forest                     max_depth=10        0.770161        0.517510
+8     Gradient boosting  learning_rate=0.01, max_depth=1        0.524698        0.504540
+9     Gradient boosting  learning_rate=0.01, max_depth=2        0.550907        0.516213
+10    Gradient boosting  learning_rate=0.01, max_depth=3        0.570312        0.514916
+11    Gradient boosting   learning_rate=0.1, max_depth=1        0.548891        0.514916
+12    Gradient boosting   learning_rate=0.1, max_depth=2        0.613155        0.512322
+13    Gradient boosting   learning_rate=0.1, max_depth=3        0.700857        0.504540
+Validation baselines:
+Always pick home    0.498054
+Always pick away    0.501946
+dtype: float64
+Chosen model: Random forest (max_depth=10)
+
+========== Test on 2025 games ==========
+Right picks: 135 of 264 (0.5114)
+Share of games where the model picked home: 0.3258
+One-sided binomial test against break-even, p-value: 0.6798
+Always pick home    0.496212
+Always pick away    0.503788
+dtype: float64
+Feature importances:
+away_def_epa_avg    0.096625
+away_margin_avg     0.093450
+away_off_epa_avg    0.080362
+home_off_epa_avg    0.079580
+home_def_epa_avg    0.078859
+home_margin_avg     0.076289
+home_prev_margin    0.059944
+spread_line         0.058737
+away_prev_margin    0.056439
+total_line          0.055581
+temp                0.055066
+away_cover_avg      0.051337
+home_cover_avg      0.050089
+wind                0.042417
+week                0.037414
+rest_diff           0.013998
+div_game            0.008464
+is_outdoors         0.005347
+dtype: float64
+
+========== Live test on 2026 games ==========
+Weeks played: 1-13
+Right picks: 87 of 178 (0.4888)
+One-sided binomial test against break-even, p-value: 0.8440
+Always pick home    0.47191
+Always pick away    0.52809
+dtype: float64
+      games  correct  cumulative_accuracy
+week                                     
+1        14        7             0.500000
+2        16        7             0.466667
+3        14        6             0.454545
+4        13        5             0.438596
+5        13        7             0.457143
+6        13        9             0.493976
+7        13        9             0.520833
+8        14        5             0.500000
+9        14        8             0.508065
+10       13        7             0.510949
+11       12        4             0.496644
+12       15        8             0.500000
+13       14        5             0.488764
+
+Accuracy of each strategy with 95% confidence intervals:
+        period          strategy  games  correct      rate    ci_low   ci_high
+0  2025 (test)      Chosen model    264      135  0.511364  0.449339  0.573131
+1  2025 (test)  Always pick home    264      131  0.496212  0.434346  0.558165
+2  2025 (test)  Always pick away    264      133  0.503788  0.441835  0.565654
+3  2026 so far      Chosen model    178       87  0.488764  0.413253  0.564655
+4  2026 so far  Always pick home    178       84  0.471910  0.396781  0.547990
+5  2026 so far  Always pick away    178       94  0.528090  0.452010  0.603219
+95% range of validation accuracy from guessing: 0.4647 to 0.5353

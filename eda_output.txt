@@ -1,0 +1,213 @@
+========== Schedules dataset ==========
+Full file: 7548 rows, 46 columns, seasons 1999-2026
+Team slots in the study sample that used old abbreviations (OAK, SD, STL) before renaming: 553
+Study sample (regular season 2006-2025, played, not neutral site): 5135 games
+Each game_id appears once: True
+
+Missing values in the study sample:
+                missing    percent
+result                0   0.000000
+spread_line           0   0.000000
+home_moneyline      134   2.609542
+away_moneyline      134   2.609542
+total_line            0   0.000000
+div_game              0   0.000000
+roof                  0   0.000000
+temp               1591  30.983447
+wind               1591  30.983447
+home_rest             0   0.000000
+away_rest             0   0.000000
+
+Seasons with missing moneylines (% of games):
+season
+2006    18.359375
+2007     0.392157
+2008    27.952756
+2009     5.490196
+2017     0.398406
+Name: home_moneyline, dtype: float64
+Average absolute spread, games missing moneylines: 5.36
+Average absolute spread, games with moneylines: 5.38
+
+Missing temperature by roof type (% of games):
+roof
+closed      100.0000
+dome        100.0000
+open        100.0000
+outdoors      3.0104
+Name: temp, dtype: float64
+
+Seven-number summaries:
+               count       mean        std        min        25%        50%        75%        max
+result        5135.0   2.081986  14.657288 -49.000000  -7.000000   3.000000  10.000000  59.000000
+spread_line   5135.0   2.132717   6.088153 -19.000000  -3.000000   3.000000   6.500000  27.000000
+cover_margin  5135.0  -0.050730  13.194937 -52.000000  -8.500000   0.000000   8.000000  49.500000
+home_prob     5001.0   0.565116   0.184893   0.081633   0.417284   0.588505   0.711526   0.957053
+total_line    5135.0  44.317332   4.553499  28.500000  41.000000  44.000000  47.500000  63.500000
+temp          3544.0  58.468962  16.892503   1.000000  46.000000  59.500000  71.000000  97.000000
+wind          3544.0   8.361456   5.347479   0.000000   5.000000   8.000000  11.000000  71.000000
+
+Games with the highest wind values:
+              game_id  wind  temp      roof
+4703  2016_13_NYG_PIT  71.0  43.0  outdoors
+2396  2008_02_TEN_CIN  70.0  88.0  outdoors
+6611   2023_13_SF_PHI  44.0  52.0  outdoors
+2408  2008_02_PIT_CLE  40.0  80.0  outdoors
+
+Spread outcomes:
+Favorite covered    2432
+Underdog covered    2567
+Push                 132
+Spread of 0            4
+dtype: int64
+
+Home team cover results (pushes left out):
+home_covered
+False    2562
+True     2441
+Name: count, dtype: int64
+
+Divisional games (1 = divisional):
+div_game
+0    3226
+1    1909
+Name: count, dtype: int64
+
+Roof types:
+roof
+outdoors    3654
+dome         800
+closed       571
+open         110
+Name: count, dtype: int64
+
+Fraction of games where the spread and moneyline agree on the favorite: 0.9944
+
+Home-field advantage by season:
+        avg_margin  avg_spread  home_win_rate
+season                                       
+2006      0.847656    2.875000       0.531250
+2007      2.890196    2.482353       0.576471
+2008      2.610236    2.708661       0.570866
+2009      2.325490    2.641176       0.572549
+2010      1.948819    2.417323       0.559055
+2011      3.301961    2.447059       0.568627
+2012      2.592157    2.380392       0.572549
+2013      3.252964    2.559289       0.600791
+2014      2.543651    2.410714       0.571429
+2015      1.482213    2.219368       0.537549
+2016      2.595238    2.148810       0.575397
+2017      2.501992    2.087649       0.569721
+2018      2.343874    2.371542       0.600791
+2019     -0.047809    1.780876       0.517928
+2020      0.138340    1.075099       0.501976
+2021      1.565056    1.721190       0.509294
+2022      2.124528    1.673585       0.562264
+2023      2.711610    1.676030       0.558052
+2024      1.719101    1.509363       0.524345
+2025      2.184906    1.577358       0.535849
+
+========== Play-by-play dataset ==========
+Play-by-play 2006-2025: 955324 rows, 372 columns per file (8 loaded)
+
+Missing values in the loaded columns:
+             missing   percent
+game_id            0  0.000000
+season             0  0.000000
+season_type        0  0.000000
+week               0  0.000000
+posteam        49823  5.215299
+defteam        49823  5.215299
+play_type      28159  2.947586
+epa            10974  1.148720
+
+Play types (all rows):
+play_type
+pass           394830
+run            284692
+no_play         88190
+kickoff         55204
+punt            47879
+NaN             28159
+extra_point     25528
+field_goal      20918
+qb_kneel         8367
+qb_spike         1557
+Name: count, dtype: int64
+
+Season types (all rows):
+season_type
+REG     914412
+POST     40912
+Name: count, dtype: int64
+
+Regular season pass and run plays with EPA: 650108
+Missing values among these plays:
+         missing  percent
+posteam        0      0.0
+defteam        0      0.0
+epa            0      0.0
+
+Seven-number summary of EPA per play by play type:
+              count      mean       std        min       25%       50%       75%       max
+play_type                                                                                 
+pass       377425.0  0.021074  1.373074 -11.798475 -0.649402 -0.201877  0.781970  8.212580
+run        272683.0 -0.019924  0.857076 -11.588645 -0.417541 -0.133535  0.354764  7.179244
+
+Team-game EPA table: 10398 rows
+           count      mean       std       min       25%       50%       75%       max
+off_epa  10398.0  0.000698  0.176696 -0.747574 -0.113029  0.007507  0.120904  0.603271
+def_epa  10398.0  0.000698  0.176696 -0.747574 -0.113029  0.007507  0.120904  0.603271
+
+Team-level table: 10270 rows (5135 games x 2)
+Missing EPA after joining to the team-level table:
+         missing  percent
+off_epa        0      0.0
+def_epa        0      0.0
+Correlation between net EPA per play and margin: 0.926
+
+========== Result Validity assumption checks ==========
+Question a, calibration bins:
+          games  avg_implied  win_rate  implied_std
+prob_bin                                           
+0             5     0.092378  0.000000     0.007464
+10          103     0.161633  0.194175     0.026390
+20          370     0.256541  0.254054     0.027105
+30          629     0.352622  0.348172     0.029255
+40          682     0.446278  0.431085     0.028000
+50          811     0.554601  0.530210     0.028137
+60         1032     0.648205  0.616279     0.028527
+70          885     0.748397  0.762712     0.028699
+80          430     0.843055  0.865116     0.028489
+90           41     0.917292  0.951220     0.015054
+
+Question b, favorite cover rates (pushes and spreads of 0 left out):
+                  games  cover_rate
+All games          4999    0.486497
+Home underdogs     1806    0.498339
+Divisional games   1862    0.479055
+Favorites of 7+    1526    0.488860
+
+Question c, previous game results (team-level rows):
+prev_result
+other       6208
+big loss    1711
+big win     1711
+Name: count, dtype: int64
+
+Question c, observed and expected counts, home team rows:
+             covered  not_covered  expected_covered  expected_not_covered
+prev_result                                                              
+big loss         442          441        431.705631            451.294369
+big win          377          407        383.303754            400.696246
+other           1473         1548       1476.990614           1544.009386
+
+Question c, observed and expected counts, away team rows:
+             covered  not_covered  expected_covered  expected_not_covered
+prev_result                                                              
+big loss         417          374        404.101493            386.898507
+big win          417          468        452.123667            432.876333
+other           1562         1452       1539.774840           1474.225160
+
+Question d, 2025 games that were not pushes: 264
+Question d, 2026 games played so far: 184, not pushes: 178
